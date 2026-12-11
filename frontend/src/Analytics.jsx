@@ -27,7 +27,9 @@ function Analytics({ records = [] }) {
   );
 
   const drowsiness = data
-    .filter(item => item.detection === "EYES CLOSED")
+    .filter(item =>
+      ["EYES CLOSED", "YAWNING"].includes(item.detection)
+)
     .reduce((sum, item) => sum + item.total, 0);
 
   const distractions = data
@@ -37,8 +39,9 @@ function Analytics({ records = [] }) {
     )
     .reduce((sum, item) => sum + item.total, 0);
 
-  const otherWarnings =
-    totalAlerts - drowsiness - distractions;
+  const otherWarnings = data
+  .filter(item => item.detection === "HEAD TILTED")
+  .reduce((sum, item) => sum + item.total, 0);
 
   const colors = [
     "#ff5268",
@@ -78,7 +81,7 @@ function Analytics({ records = [] }) {
         </div>
 
         <div className="stat-card">
-          <p>Other Warnings</p>
+          <p>Head Tilt Warnings</p>
           <h2>{otherWarnings}</h2>
         </div>
 
