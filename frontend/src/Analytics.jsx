@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-
 import {
   BarChart,
   Bar,
@@ -13,60 +11,14 @@ import {
   Cell,
   Legend
 } from "recharts";
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
-
-function Analytics() {
-
-  const [data, setData] = useState([]);
-  const [error, setError] = useState("");
-
-  // Retrieve database statistics
-
-  useEffect(() => {
-
-    let cancelled = false;
-
-    async function loadStatistics() {
-
-      try {
-
-        const response = await fetch(
-          `${API_URL}/statistics`
-        );
-
-        if (!response.ok) {
-          throw new Error("Statistics unavailable");
-        }
-
-        const result = await response.json();
-
-        if (!cancelled) {
-          setData(result);
-          setError("");
-        }
-
-      } catch {
-
-        if (!cancelled) {
-          setError("Unable to load analytics");
-        }
-
-      }
-
-    }
-
-    loadStatistics();
-
-    const interval = setInterval(
-      loadStatistics, 2000
-    );
-
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
-
-  }, []);
+function Analytics({ records = [] }) {
+  const counts = new Map();
+  for (const alert of records) {
+    const key = alert.detection;
+    if (!counts.has(key)) counts.set(key, { detection: key, status: alert.status, total: 0 });
+    counts.get(key).total++;
+  }
+  const data = Array.from(counts.values());
 
   // Calculate total alerts
 
@@ -106,7 +58,7 @@ function Analytics() {
         Analysis of recorded driver detection events
       </p>
 
-      {error && <p className="red">{error}</p>}
+
 
       <div className="analytics-stats">
 
@@ -208,6 +160,7 @@ function Analytics() {
             <PieChart>
 
               <Pie
+                isAnimationActive={false}
                 data={data}
                 dataKey="total"
                 nameKey="detection"
