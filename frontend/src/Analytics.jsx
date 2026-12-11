@@ -13,6 +13,7 @@ import {
   Cell,
   Legend
 } from "recharts";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function Analytics() {
 
@@ -30,7 +31,7 @@ function Analytics() {
       try {
 
         const response = await fetch(
-          "http://127.0.0.1:8000/statistics"
+          `${API_URL}/statistics`
         );
 
         if (!response.ok) {

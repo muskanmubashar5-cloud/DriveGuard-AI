@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import "./App.css";
 import Analytics from "./Analytics";
 import Home from "./Home";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function App() {
   const videoRef = useRef(null);
@@ -22,7 +23,7 @@ useEffect(() => {
   async function loadHistory() {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/alerts"
+        `${API_URL}/alerts`
       );
 
       if (!response.ok) {
@@ -174,7 +175,7 @@ useEffect(() => {
             formData.append("file", blob, "frame.jpg");
 
             const response = await fetch(
-              "http://127.0.0.1:8000/detect",
+              `${API_URL}/detect`,
               {
                 method: "POST",
                 body: formData,
@@ -314,7 +315,7 @@ useEffect(() => {
   try {
 
     const response = await fetch(
-      "http://127.0.0.1:8000/alerts"
+      `${API_URL}/alerts`
     );
 
     if (!response.ok) {
