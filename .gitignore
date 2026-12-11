@@ -1,0 +1,40 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node.js libraries
+node_modules/
+
+# Production build
+frontend/dist/
+
+# Original dataset
+data/raw/
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
+# Private database and reports
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+DriveGuard_Safety_Report*.csv
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Backup folders
+src_backup/
+public_backup/
+
+# Temporary files
+*.log
+# Private training outputs
+data/processed/
+*.ipynb
